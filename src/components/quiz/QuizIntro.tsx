@@ -35,7 +35,7 @@ const QuizIntro = ({ onStart }: QuizIntroProps) => {
                 Здравствуйте!
               </p>
               <p>
-                Меня зовут <span className="text-gold font-semibold">Квочкин В.А</span>, 
+                Меня зовут <span className="text-gold font-semibold">Слава</span>, 
                 я буду вашим партнером в создании нового сайта.
               </p>
               <p>
@@ -60,7 +60,7 @@ const QuizIntro = ({ onStart }: QuizIntroProps) => {
 
           {/* Contact info */}
           <div className="text-sm text-muted-foreground space-y-1">
-            <p>Квочкин В.А. — Web-дизайнер / Маркетолог</p>
+            <p>Слава — Web-дизайнер / Маркетолог</p>
             <p className="text-gold">data.guru.ai@gmail.com • +7 977-463-86-15</p>
           </div>
         </div>

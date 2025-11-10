@@ -24,6 +24,7 @@ const QuizResults = ({ data, onRestart }: QuizResultsProps) => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            "Authorization": `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
           },
           body: JSON.stringify(data),
         }
@@ -111,7 +112,7 @@ const QuizResults = ({ data, onRestart }: QuizResultsProps) => {
 
           {/* Contact info */}
           <div className="text-sm text-muted-foreground space-y-1">
-            <p>Квочкин В.А. — Web-дизайнер / Маркетолог</p>
+            <p>Слава — Web-дизайнер / Маркетолог</p>
             <p className="text-gold">data.guru.ai@gmail.com • +7 977-463-86-15</p>
           </div>
         </div>

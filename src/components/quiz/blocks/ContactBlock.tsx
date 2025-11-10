@@ -54,7 +54,7 @@ const ContactBlock = ({ data, updateData }: ContactBlockProps) => {
         <Input
           id="clientPhone"
           type="tel"
-          placeholder="+7 (___) ___-__-__"
+          placeholder="+1 (___) ___-____"
           value={data.clientPhone || ""}
           onChange={(e) => updateData({ clientPhone: e.target.value })}
           className="bg-input border-border focus:border-gold"

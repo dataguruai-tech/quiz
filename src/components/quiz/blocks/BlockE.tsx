@@ -186,27 +186,27 @@ const BlockE = ({ data, updateData }: BlockEProps) => {
           className="space-y-3"
         >
           <div className="flex items-center space-x-3 p-4 bg-secondary/50 rounded-lg border border-border/50 hover:border-gold/50 transition-colors">
-            <RadioGroupItem value="50k" id="budget-50k" className="border-gold text-gold" />
-            <label htmlFor="budget-50k" className="text-foreground cursor-pointer flex-1">
-              До 50 000 руб.
+            <RadioGroupItem value="30k" id="budget-30k" className="border-gold text-gold" />
+            <label htmlFor="budget-30k" className="text-foreground cursor-pointer flex-1">
+              До 30 000 руб.
             </label>
           </div>
           <div className="flex items-center space-x-3 p-4 bg-secondary/50 rounded-lg border border-border/50 hover:border-gold/50 transition-colors">
-            <RadioGroupItem value="100k" id="budget-100k" className="border-gold text-gold" />
-            <label htmlFor="budget-100k" className="text-foreground cursor-pointer flex-1">
+            <RadioGroupItem value="30-50k" id="budget-30-50k" className="border-gold text-gold" />
+            <label htmlFor="budget-30-50k" className="text-foreground cursor-pointer flex-1">
+              30 000 – 50 000 руб.
+            </label>
+          </div>
+          <div className="flex items-center space-x-3 p-4 bg-secondary/50 rounded-lg border border-border/50 hover:border-gold/50 transition-colors">
+            <RadioGroupItem value="50-100k" id="budget-50-100k" className="border-gold text-gold" />
+            <label htmlFor="budget-50-100k" className="text-foreground cursor-pointer flex-1">
               50 000 – 100 000 руб.
             </label>
           </div>
           <div className="flex items-center space-x-3 p-4 bg-secondary/50 rounded-lg border border-border/50 hover:border-gold/50 transition-colors">
-            <RadioGroupItem value="200k" id="budget-200k" className="border-gold text-gold" />
-            <label htmlFor="budget-200k" className="text-foreground cursor-pointer flex-1">
-              100 000 – 200 000 руб.
-            </label>
-          </div>
-          <div className="flex items-center space-x-3 p-4 bg-secondary/50 rounded-lg border border-border/50 hover:border-gold/50 transition-colors">
-            <RadioGroupItem value="200k+" id="budget-200k+" className="border-gold text-gold" />
-            <label htmlFor="budget-200k+" className="text-foreground cursor-pointer flex-1">
-              Более 200 000 руб.
+            <RadioGroupItem value="100k+" id="budget-100k+" className="border-gold text-gold" />
+            <label htmlFor="budget-100k+" className="text-foreground cursor-pointer flex-1">
+              Более 100 000 руб.
             </label>
           </div>
         </RadioGroup>
