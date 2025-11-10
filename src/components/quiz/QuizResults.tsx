@@ -17,25 +17,36 @@ const QuizResults = ({ data, onRestart }: QuizResultsProps) => {
   const sendResults = async () => {
     setIsSending(true);
     
-    // Generate Markdown content
-    const markdown = generateMarkdown(data);
-    
     try {
-      // Here we'll send to edge function later
-      // For now, simulate sending
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      console.log("Quiz Results:", markdown);
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-quiz-results`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        }
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Ошибка отправки");
+      }
+
+      const result = await response.json();
+      console.log("Quiz sent successfully:", result);
       
       setIsSent(true);
       toast({
         title: "Анкета отправлена!",
         description: "Спасибо за заполнение. Мы свяжемся с вами в ближайшее время.",
       });
-    } catch (error) {
+    } catch (error: any) {
+      console.error("Error sending quiz:", error);
       toast({
         title: "Ошибка отправки",
-        description: "Пожалуйста, попробуйте еще раз.",
+        description: error.message || "Пожалуйста, попробуйте еще раз.",
         variant: "destructive",
       });
     } finally {
@@ -43,112 +54,6 @@ const QuizResults = ({ data, onRestart }: QuizResultsProps) => {
     }
   };
 
-  const generateMarkdown = (data: QuizData): string => {
-    return `# Анкета для разработки сайта LuxGyps
-
-## Контактная информация
-- **Имя:** ${data.clientName}
-- **Email:** ${data.clientEmail}
-- **Телефон:** ${data.clientPhone}
-
----
-
-## Блок A: О Бизнесе (Стратегия)
-
-### 1. Описание бизнеса
-${data.businessDescription}
-
-### 2. Главная цель сайта
-${data.mainGoal}
-
-### 3. Основные услуги
-${data.mainServices}
-
-### 4. Самая прибыльная услуга
-${data.mostProfitable}
-
-### 5. Уникальность
-${data.uniqueness}
-
----
-
-## Блок Б: О Клиентах (Аудитория)
-
-### 1. Идеальный клиент
-${data.idealClient}
-
-### 2. Проблема клиента
-${data.clientProblem}
-
-### 3. Источник клиентов
-${data.clientSource}
-
----
-
-## Блок В: О Конкурентах (Референсы)
-
-### Конкурент 1
-- **URL:** ${data.competitor1Url}
-- **Нравится:** ${data.competitor1Likes}
-- **Не нравится:** ${data.competitor1Dislikes}
-
-### Конкурент 2
-- **URL:** ${data.competitor2Url}
-- **Нравится:** ${data.competitor2Likes}
-- **Не нравится:** ${data.competitor2Dislikes}
-
-### Примеры сайтов
-${data.exampleSites}
-
----
-
-## Блок Г: О Будущем Сайте (Функционал)
-
-### 1. Целевое действие
-${data.targetAction}
-
-### 2. Обязательные разделы
-${data.requiredPages}
-
-### 3. Специальные функции
-${data.specialFeatures.join(', ')}
-
----
-
-## Блок Д: О Дизайне (Контент)
-
-### 1. Фирменный стиль
-${data.hasBranding}
-${data.brandingFiles}
-
-### 2. Настроение сайта
-${data.siteVibe.join(', ')}
-
-### 3. Контент
-${data.contentSource}
-
----
-
-## Блок Е: Организационные вопросы
-
-### 1. Домен
-${data.hasDomain}
-${data.domainName ? `Домен: ${data.domainName}` : ''}
-
-### 2. Бюджет
-${data.budget}
-
-### 3. Срок запуска
-${data.deadline}
-
-### 4. Контактное лицо
-${data.contactPerson}
-
----
-
-*Анкета заполнена через LuxGyps Business Quiz*
-`;
-  };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 animate-fade-in">
